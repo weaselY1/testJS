@@ -1,0 +1,309 @@
+.wrapper {
+  height: 100vh;
+  display: grid;
+  align-content: stretch;
+  justify-content: stretch;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr 500fr 1fr;
+  grid-template-areas: "header"
+                       "content"
+                       "footer"
+}
+
+.content {
+  grid-area: content;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: "main";
+}
+
+.main {
+  grid-area: main;
+  display: grid;
+  grid-template-columns: 1fr 50fr 1fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: "list-group mainmiddle card";
+}
+
+.footer {
+  margin-top: 100px;
+  background: #4f5054;
+  grid-area: footer;
+  align-items: start;
+  align-content: start;
+  display: grid;
+  grid-gap: 0px;
+  padding: 0px;
+  grid-template-rows: repeat(auto-fit, minmax(100px, 1fr));
+}
+
+.header { grid-area: header; }
+.list-group { grid-area: list-group; }
+.mainmiddle { grid-area: mainmiddle; }
+.card { grid-area: card; }
+
+.foot-text
+{
+  width: 1000px;
+  margin-top: 10px;
+  margin-right:auto;
+  margin-left:auto;
+  padding-left: 100px;
+  color: white;
+}
+
+.upHomebut {
+  height: 70px;
+  padding-left: 90px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.loHomebut {
+  color: #af2121;
+  font-size: 18px;
+}
+
+br {
+  content: "";
+  margin: 6px;
+  display: block;
+  font-size: 24%;
+}
+
+.navbar {
+  margin-bottom: 0px;
+  padding-bottom: 0;
+  border-radius: 0px;
+}
+
+.navbar-default
+{
+  width: 1200px;
+}
+
+.list-group {
+  margin-top: 20px;
+  margin-right: 10px;
+  padding-top: 0;
+  position: relative;
+  font-size: 10px;
+  width: 135px;
+}
+
+.mainmiddle {
+  margin-top: 20px;
+  padding-top: 0;
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.main {
+  width: 1200px;
+  min-height: 800px;
+}
+
+@media (max-width: 1000px) {
+  .content{
+    margin-left: 0px;
+    margin-right: 0px;
+  }
+  .navbar-default {
+    width: auto;
+  }
+}
+
+.Billcli, .Custcli, .Ingcli, .Procli, .Prdcli, .Saocli, .Supcli, .Ordcli {
+  -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+     -khtml-user-select: none; /* Konqueror HTML */
+       -moz-user-select: none; /* Firefox */
+        -ms-user-select: none; /* Internet Explorer/Edge */
+            user-select: none;
+                 cursor: pointer;
+}
+
+
+
+.body {
+  background-color: #dedfe0;
+}
+
+select {
+  position:relative
+  -webkit-appearance: none;
+  width: 100%;
+  text-align-last:center;
+}
+
+option {
+  position:relative;
+  width: 100%;
+  padding-top: 5px;
+  border: 0;
+}
+
+
+.boxy{
+  background: #b3ddff;
+  border-top:    1px solid  black;
+  border-left:   1px solid  black;
+  color: black;
+}
+
+.loxy{
+  background: #b3ddff;
+  border-left:   1px solid  black;
+  color: black;
+}
+
+.roxy{
+  background: #b3ddff;
+  border-right:   1px solid  black;
+  color: black;
+}
+
+.toxy{
+  border-top:    1px solid  black;
+  color: black;
+}
+
+
+/* //////  Date picker   ///////// */
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 170px;
+}
+.months {
+  height: 40px;
+  line-height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dates {
+  display: none;
+  width: 200px;
+  height: 210px;
+  background-color: white;
+}
+.arrows {
+  width: 35px;
+  cursor: pointer;
+}
+.day {
+  cursor: pointer;
+}
+.dates.active {
+  display: block;
+}
+/* ///////////////////// */
+
+.searchbar0 {
+  height: 200px;
+  display: grid;
+  align-content: stretch;
+  justify-content: space-between;
+  grid-template-columns: 1fr;
+  grid-template-rows: 5fr 3fr 1fr 4fr;
+  grid-template-areas: "XRR10"
+                       "XRR20"
+                       "XRR30"
+                       "XRR40"
+}
+
+.XRR10 { grid-area: XRR10; }
+.XRR20 {
+  grid-area: XRR20;
+  display: grid;
+  grid-template-columns: 1fr 10fr 20fr 3fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: "YRR1 YRR2 YRR3 YRR4";
+}
+.YRR1 { grid-area: YRR1; }
+.YRR2 { grid-area: YRR2; }
+.YRR3 { grid-area: YRR3; }
+.YRR4 { grid-area: YRR4; }
+.XRR40 {
+  grid-area: XRR40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.searchbar1 {
+  height: 200px;
+  display: grid;
+  align-content: stretch;
+  justify-content: space-between;
+  grid-template-columns: 1fr;
+  grid-template-rows: 4fr 2fr 2fr 1fr 4fr;
+  grid-template-areas: "XRR10"
+                       "XRR2"
+                       "XRR3"
+                       "XRR4"
+                       "XRR5"
+}
+
+.XRR2 {
+  grid-area: XRR2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.XRR3 {
+  grid-area: XRR3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.XRR5 {
+  grid-area: XRR5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/*
+
+.searchbar2 {
+  height: 200px;
+  display: grid;
+  align-content: stretch;
+  justify-content: space-between;
+  grid-template-columns: 1fr;
+  grid-template-rows: 5fr 3fr 1fr 4fr;
+  grid-template-areas: "XRR100"
+                       "XRR200"
+                       "XRR300"
+                       "XRR400"
+}
+
+.XRR100 { grid-area: XRR100; }
+.XRR200 {
+  grid-area: XRR200;
+  display: table;
+}
+.YRR100 { grid-area: YRR100; }
+.YRR200 {
+  grid-area: YRR200;
+  display: table-cell;
+  vertical-align: middle;
+}
+.YRR300 {
+  grid-area: YRR300;
+  display: table-cell;
+  vertical-align: middle;
+}
+.YRR400 { grid-area: YRR400; }
+.XRR400 {
+  grid-area: XRR400;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+*/

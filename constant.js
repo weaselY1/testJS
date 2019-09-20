@@ -1,0 +1,24 @@
+var orderTab = { name:"gettableA", param:{} }  //customer list
+var orderTabB = { name:"gettableB", param:{} }  //sku
+var orderTabC = { name:"gettableC", param:{} }  //cansize
+var orderTabD = { name:"gettableD", param:{} }  //lid
+var orderTabE = { name:"gettableE", param:{} }  //nwdw
+var orderTabF = { name:"gettableF", param:{} }  //other
+var orderTabG = { name: "gettableG", param:{} }  //saleorder list
+
+var enjorderTab = JSON.stringify(orderTab);
+var enjorderTabB = JSON.stringify(orderTabB);
+var enjorderTabC = JSON.stringify(orderTabC);
+var enjorderTabD = JSON.stringify(orderTabD);
+var enjorderTabE = JSON.stringify(orderTabE);
+var enjorderTabF = JSON.stringify(orderTabF);
+var enjorderTabG = JSON.stringify(orderTabG);
+tokenx = sessionStorage.getItem("jwtk");
+authori = 'Bearer ' + tokenx;
+
+var imagepo = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAeCAYAAABJ/8wUAAAACXBIWXMAAAsSAAALEgHS3X78AAACaklEQVRYhe2XMWvqUBiGv4RrolisDYhDoUhpcSoU3HTQVTO4O9ilFvwB/gGh4C/of6iQSQpZ2kUES1sHBwdxUVTaSdRSiKbnvcs1XJsYlau2w/3ghfCe853zcHK+kxO6vLyEKIogom+RKIrIZDLg/hjfHr9mD8lkks7Pz3c6ea1Wo1KpRERExop8fHyQy+XaKchoNKL9/X0iIuJnptPp3CnE1zl5m37/FADo4eGBIpEICYJAfr+fcrkcjUajxTlEBMYYNhn39/dwOp2mKpFlGZqmAQA0Tfu7bTsg4XDYslx5noeqqiaQrb2ap6cnS58xRi8vL0RExHGc4W8N5ODgYK22tUEAELD8DEyn05a+JEkky7L12LTiHhmPx8hms4jH4yiXy7Z9h8MhZFkGz/PGPpAkCYqiGH0mk8n6m3UymSCVShmJPp8Pj4+PtjmapkFVVVxfX+Pm5gbtdnuufTqdrgfCGEM+nwfHcXMVcHh4iEajYQtjF7qurwdye3sLQRAsy/H4+BjdbtcSfjqdbg6kWq3C4/HYfsrPzs7w9vZm5PT7fUSjUezt7aFYLC4ce2WQTqeDQCCw0r0iEomg2WyiUqng5OTE8N1uN+7u7izHXwnk/f194em4SC6XCw6Hw+R7vV6Uy2XTHEtBdF3HxcXFRm9iPp8P9Xp9DuTz89MepFAomCpkEzo6OkKr1VoOwhiDoiiWy7spBYNB4zxZCPL8/AxJkrYGMVMoFMLr6ysYY2aQXq+H09PTrUPMFI1GMRgMzCCxWGxnEDMlEgnj+cf8TmztPrJu/Af5Gj8HJJPJkCiK3wYgiiJdXV3RbwKJ0wtljg0iAAAAAElFTkSuQmCC';
+var editpo = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsSAAALEgHS3X78AAABVUlEQVRIidXXwSpEURgH8B8rYrZ4C7Z2HkBKUbbKQuEZ7Ky8hJ3dsGVQUkriAZSdUDYWWBAWM0dnjjHudM9Vvjqbe2t+fd9/7ne7VFdD2MQVTjBVofVVw9jHR3ReMFclWsMe3hP4A8+Yrwpe/wGNO5+uAh5A/Rf8OhdWwzYmInynC3yTC93X7PA2wgex2wF9w2JZdBgN7WO9S/Cd6P4r1nKghzqP8l772Ou50Hi8P+UYdz6AmbJoWA7d0HDizEujBwXRkOlSLrQIGNCVsmiRTNNHZrUs2kumWdHDHtBs420UBEOn/zfTdA3+Waa9PDKlUdjoAc3SaaiaYh2/ybDwYQGjEd5tLWZ5y4Rq4DLBO/3BsmVK82X90PrhS4xEeLybs4031Lj2zi4S/KgKFJZ9zzEd+2xuFLY6wCmevfoxmVx7wqnm18BYVXAfzlrYceuc47EqMNQngMMMTS+8FB0AAAAASUVORK5CYII=';
+var delepo = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsSAAALEgHS3X78AAACOklEQVRIieXXz29MURQH8I9WF6R+pH4uLCQSPxLdEBoLYUMIFoRgId1JREj5IyzsLEnYEAuCbS1ELaoVCSLCQkKkiaREUlpptTpjce+LNz/6Zt4YLHqSlzfnvHvP9557z7nnO9SWCyjO8ExjbR0+KmRujrGTmErp8xoBrAa8BMcxp2zM5vgewMOU/RwW4AQ+lc0Zxq16F7ERBTNva57nSS2wlnpX1Wz5b8DpMx7BdZVn3Ii8a4KPvyPVotuFxSm9D5+xHStT9kEMYQtWp+wv8LaRxTxXmqE7or23zH402q+V2c/WAzL7snr2AedpElkyjsd4haf/CvgKevAtz6Q/AS7G96BwZOuxFR1CtxrA+zwO66njlxEANuGB0KvT837gHtY0C/g7NkTbAYzKbpHD6CoHaSSrL+MN1uEm2jGh8pp8LVCj5biLpbUcZ0X8E51Rvx2/j+MIluFZtPXGBfXEOUVcTIPkjXhIKJkO7Im2Ar4KjWQvLuEwxqI9ScJjaM1ynhVxX/zdpZQmjQpdLS3dAkFMxkxiVfIxb8RJrbYrbantOJXS23A6vtNY8xsFThLko5A4ifQKbJPQs6ewXzjzRCZVstESydrqEYFPtwr0pogvWBHHdEd9d9Q7hXou4lGtqLKACzgY9TNRL+A+Tvp9iYwJyZT4Kgg13zBwEf3C2bVFwHp49lVlNKsa59qJhSm9X9i+bUKtEv5RjGJRdHpoBl/TQhM5L1wyTZUW7MMdIekm8AE3BIJYlS7/Amc10AfORc8+AAAAAElFTkSuQmCC';
+var delepic = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAAuJAAALiQE3ycutAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAFMSURBVHjapJS7SkNBEEBPfH2CjZ9gE9IEg6A3iJAiwRe+Qfwb7Uwn9kIQrRIIIug32IiKqIWIqBGMGEhjbGZhXO4+iAMDe+dx7u7M7GZwyxJQAbLAmNiegUugAdSIlHngGugF9A5YCcF2IkC27rlgu33AjFZt2KxydoGLCMg50FHfcxr4ohxnYpvwwIoSc6Jsn0AGIevgd6AgCUkKrCS+nLWRHrAJcOTYRSKJ0ymwgiOnAXDjOdqUANaBbVnnPfH3AO1A8TdUrRcDse0BU0iPjKj1cMzNuPX80dRsAVhNqamtDwDHAVg+paaJI6dpHgFt/ABmPN003Z8E3iyfaRwtZTwVW9ZzNDOn+nTfwKABlpWjI/PU9QB/gDrwpWzLdnOq/3gcDlwd7we6HxqjNeAxAvQEbNnJrqEekhtSBsaBUYl9Ba6kxodS5z/yOwCqjfc21CQ/LgAAAABJRU5ErkJggg==';
+
+var key = "First";

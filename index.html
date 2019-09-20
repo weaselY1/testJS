@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>Order and Supply Database</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js"></script>
+
+    <!--  crypto-js ใช้เข้ารหัส string ด้วย jquery  -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.2/rollups/aes.js"></script>
+
+    <!--  dropdown navbar  -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+
+    <!--  datepicker
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.7.1/css/bootstrap-datepicker.min.css" rel="stylesheet"/>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.7.1/js/bootstrap-datepicker.min.js"></script>
+    -->
+
+    <!-- library UI jquery ใช้ใน draggable  -->
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
+    <!-- library Jquery Core ใช้ในการทำงานของ Jquery
+    <script  src="https://code.jquery.com/jquery-3.3.1.js" integrity="sha256-2Kok7MbOyxpgUVvAk/HJ2jigOSYS2auK4Pfzbm7uH60=" crossorigin="anonymous"></script>
+    -->
+  </head>
+  <body class="body">
+
+      <div class="wrapper">
+
+          <div class="header" style="margin: 0px 0px 20px 0px; padding: 0px;">
+
+            <div class="container">
+
+              <nav class="navbar navbar-default" style="margin: 0px; height: 100px; padding: 5px 0px 5px 0px; background-color: white;">
+                <div class="container-fluid">
+                  <!-- Brand and toggle get grouped for better mobile display -->
+                  <div class="navbar-header" style="padding: 0px;">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                      <span class="sr-only">Toggle navigation</span>
+                      <span class="icon-bar"></span>
+                      <span class="icon-bar"></span>
+                      <span class="icon-bar"></span>
+                    </button>
+
+                    <a class="navbar-brand upHomebut" style="margin-left: 0px;" href="/testjs">PVT Food Industries<br><span class="loHomebut">Supply Database</span></a>
+                  </div>
+
+                  <!-- Collect the nav links, forms, and other content for toggling -->
+                  <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+<!--
+                    <ul class="nav navbar-nav" style="margin: 10px 0px 0px 10px;">
+                      <li><a class="headbutL" href="#">Watch Live</a></li>
+                      <li><a class="headbutL" href="#">Statistics</a></li>
+                      <li><a class="headbutL" href="#">Match Handicap</a></li>
+                      <li><a class="headbutL" href="#">Prediction</a></li>
+                    </ul>
+-->
+                    <ul class="nav navbar-nav navbar-right" id="Rightbar" style="margin: -5px -5px 0px 0px; font-size: 15px; display: inline-block;">
+                      <li><a class="headbutR" href="/testjs/login.html">Log In</a></li>
+                    </ul>
+
+                  </div><!-- /.navbar-collapse -->
+                </div><!-- /.container-fluid -->
+              </nav>
+              </div>
+            </div>
+
+          <div class="container content">
+
+              <div class="main";>
+
+              <ul class="list-group">
+                <li class="list-group-item dropdown" style="border-radius: 0px;">
+                  <span class="badge" id="BillcliB"></span>
+                  <div class="Billcli dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">BILL <span class="caret"></div>
+                  <ul class="dropdown-menu">
+                      <li><a class="btn" style="text-align:left;"> </a></li>
+                  </ul>
+                </li>
+                <li class="list-group-item dropdown">
+                  <span class="badge" id="CuscliB"></span>
+                  <div class="Cuscli dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">CUSTOMER <span class="caret"></div>
+                  <ul class="dropdown-menu">
+                      <li><a class="btn" style="text-align:left;"> </a></li>
+                  </ul>
+                </li>
+                <li class="list-group-item dropdown">
+                  <span class="badge" id="IngcliB"></span>
+                  <div class="Ingcli dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">INGREDIENT <span class="caret"></div>
+                    <ul class="dropdown-menu">
+                        <li><a class="btn" style="text-align:left;"> </a></li>
+                    </ul>
+                </li>
+                <li class="list-group-item dropdown">
+                  <span class="badge" id="ProcliB"></span>
+                  <div class="Procli dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">PRODUCT <span class="caret"></div>
+                    <ul class="dropdown-menu">
+                        <li><a class="btn" style="text-align:left;"> </a></li>
+                    </ul>
+                </li>
+                <li class="list-group-item dropdown">
+                  <span class="badge" id="PrdcliB"></span>
+                  <div class="Prdcli dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">PRODUCT_DETAIL <span class="caret"></div>
+                    <ul class="dropdown-menu">
+                        <li><a class="btn" style="text-align:left;"> </a></li>
+                    </ul>
+                </li>
+                <li class="list-group-item dropdown">
+                  <span class="badge" id="SaocliB"></span>
+                  <div class="Saocli dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SALE_ORDER <span class="caret"></div>
+                    <ul class="dropdown-menu">
+                        <li><a class="btn" id="saleorderform" style="text-align:left; font-size: 10px;">Sale_Order Form</a></li>
+                        <li><a class="btn" id="saleorderlist" style="text-align:left; font-size: 10px;">Sale_Order List</a></li>
+                        <li><a class="btn" style="text-align:left; font-size: 10px;">Purchase_Order Upload</a></li>
+                        <li><a class="btn" style="text-align:left; font-size: 10px;">Purchase_Order List</a></li>
+                    </ul>
+                </li>
+                <li class="list-group-item dropdown">
+                  <span class="badge" id="SupcliB"></span>
+                  <div class="Supcli dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SUPPLIER <span class="caret"></div>
+                    <ul class="dropdown-menu">
+                        <li><a class="btn" style="text-align:left;"> </a></li>
+                    </ul>
+                </li>
+                <li class="list-group-item dropdown">
+                  <span class="badge" id="OrdcliB"></span>
+                  <div class="Ordcli dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">ORDER_DETAIL <span class="caret"></div>
+                    <ul class="dropdown-menu">
+                        <li><a class="btn" style="text-align:left;"> </a></li>
+                    </ul>
+                </li>
+              </ul>
+
+              <div class="mainmiddle"  id="Main">
+                <!-- class div วงนอก XRR1 เซต css เป็น position: absolute ทำให้ select ไม่ดัน div ด้านล่าง -->
+                <!-- ปกติ select มี padding ประมาณ 3px บน-ล่าง ดังนั้นใช้ font-size 14 จะได้ความสูงเท่ากับ 20px -->
+<!--
+                <div class="searchbar searchbar1" style="z-index:5; left:30px; background:white; position:absolute; width:400px; height: 200px;">
+                    <div class="XRR10" style="z-index:6; position: absolute; width:100%; height:100%;">
+
+                      <select class="" style="width: 100%; font-size: 14px; padding: 5px; margin: 0px 0px 0px 0px" id="" onfocus="this.size=5;" onblur="this.size=1;" onchange="this.size=1; this.blur();">
+
+                        <option value="CU">Search By Customer Name</option>
+                        <option value="PO">Search By Purchase Order Number</option>
+                        <option value="SO">Search By Sale Order Number</option>
+                        <option value="BR">Search By Brand</option>
+                        <option value="SKU">Search By SKU</option>
+                        <option value="QT">Search By QTY</option>
+                        <option value="CS">Search By Can Size</option>
+                        <option value="DV">Search By Delivery Date</option>
+
+                      </select>
+                    </div>
+                    <div class="XRR2" style="position: absolute; width:100%; height:100%;">
+                        <div class="" style="width:5%;">  </div>
+                        <div class="" align="center" style="width:40%;"> From </div>
+                        <div class="" style=""> </div>
+                        <div class="" align="center" style="width:40%;"> To </div>
+                        <div class="" style="width:5%;">  </div>
+                    </div>
+                    <div class="XRR3" style="position: absolute; width:100%; height:100%;">
+                        <div class="" style="width:5%;">  </div>
+                        <div class="" align="center" style="width:40%;"> <input class="" style="width: 90%; text-align:center; margin: 0 auto;" type="text" name="" value=""> </div>
+                        <div class="" style=""> - </div>
+                        <div class="" align="center" style="width:40%;"> <input class="" style="width: 90%; text-align:center; margin: 0 auto;" type="text" name="" value=""> </div>
+                        <div class="" style="width:5%;">  </div>
+                    </div>
+                    <div class="XRR5" style="position: absolute; width:100%; height:100%;">
+                      <div class="" style="width:50%;"></div>
+                      <div class="" align="center" style="width:50%;">
+                          <button class="btn" style="width: 60%; background-color: grey; color: white;" id="">login</button>
+                      </div>
+                    </div>
+                </div>
+-->
+
+
+<!--
+              <div class="searchbar0" style="z-index:5; left:30px; background:white; position:absolute; width:400px; height: 200px;">
+                <div class="XRR10" style="z-index:6; position: absolute; width:100%; height:100%;">
+                  <select class="" style="width: 100%; font-size: 14px; padding: 5px; margin: 0px 0px 0px 0px" id="" onfocus="this.size=5;" onblur="this.size=1;" onchange="this.size=1; this.blur();">
+                    <option value="CU">Search By Customer Name</option>
+                    <option value="PO">Search By Purchase Order Number</option>
+                    <option value="SO">Search By Sale Order Number</option>
+                    <option value="BR">Search By Brand</option>
+                    <option value="SKU">Search By SKU</option>
+                    <option value="QT">Search By QTY</option>
+                    <option value="CS">Search By Can Size</option>
+                    <option value="DV">Search By Delivery Date</option>
+                  </select>
+                </div>
+                <div class="XRR20" style="position: absolute; width:100%; height:100%;">
+                    <div class="" style="width:5%">  </div>
+                    <div class="" align="center" style=""> Custom Name </div>
+                    <div class="" align="center" style="width:65%;"> <input class="" style="width: 90%; text-align:center; margin: 0 auto;" type="text" name="" value=""> </div>
+                    <div class="" style="width:5%;">  </div>
+                </div>
+                <div class="XRR40" style="position: absolute; width:100%; height:100%;">
+                  <div class="" style="width:50%;"></div>
+                  <div class="" align="center" style="width:50%;">
+                      <button class="btn" style="width: 60%; background-color: grey; color: white;" id="">login</button>
+                  </div>
+                </div>
+              </div>
+-->
+<!--
+              <div class="searchbar0" style="z-index:5; background:white; position:absolute; width:400px; height: 200px;">
+                <div class="XRR10" style="z-index:6; position: absolute; width:100%; height:100%;">
+                  <select class="" style="width: 100%; font-size: 14px; padding: 5px; margin: 0px 0px 0px 0px" id="" onfocus="this.size=5;" onblur="this.size=1;" onchange="this.size=1; this.blur();">
+                    <option value="CU">Search By Customer Name</option>
+                    <option value="PO">Search By Purchase Order Number</option>
+                    <option value="SO">Search By Sale Order Number</option>
+                    <option value="BR">Search By Brand</option>
+                    <option value="SKU">Search By SKU</option>
+                    <option value="QT">Search By QTY</option>
+                    <option value="CS">Search By Can Size</option>
+                    <option value="DV">Search By Delivery Date</option>
+                  </select>
+                </div>
+                <div class="XRR20" style="z-index:6; position: absolute; width:100%; height:100%;">
+                    <div class="YRR1" align="center" style="">  </div>
+                    <div class="YRR2" align="right" style="line-height: 30px; padding-right:10px;"> Quanity  </div>
+                    <div class="YRR3" align="center" style="width:100%;">
+                        <input class="liquip1" style="width: 40%; text-align:center; margin: 0 auto;" type="text" name="" value="">
+                        &nbsp - &nbsp
+                        <input class="liquip2" style="width: 40%; text-align:center; margin: 0 auto;" type="text" name="" value="">
+                    </div>
+                    <div class="YRR4" style="">  </div>
+                </div>
+                <div class="XRR40" style="position: absolute; width:100%; height:100%;">
+                  <div class="" style="width:50%;"></div>
+                  <div class="" align="center" style="width:50%;">
+                      <button class="btn" style="width: 60%; background-color: grey; color: white;" id="">login</button>
+                  </div>
+                </div>
+              </div>
+-->
+<!--
+              <div class="searchbar0" style="z-index:5; background:white; position:absolute; width:400px; height: 200px;">
+                <div class="XRR10" style="z-index:6; position: absolute; width:100%; height:100%;">
+                  <select class="" style="width: 100%; font-size: 14px; padding: 5px; margin: 0px 0px 0px 0px" id="" onfocus="this.size=5;" onblur="this.size=1;" onchange="this.size=1; this.blur();">
+                    <option value="CU">Search By Customer Name</option>
+                    <option value="PO">Search By Purchase Order Number</option>
+                    <option value="SO">Search By Sale Order Number</option>
+                    <option value="BR">Search By Brand</option>
+                    <option value="SKU">Search By SKU</option>
+                    <option value="QT">Search By QTY</option>
+                    <option value="CS">Search By Can Size</option>
+                    <option value="DV">Search By Delivery Date</option>
+                  </select>
+                </div>
+                <div class="XRR20" style="z-index:6; position: absolute; width:100%; height:100%;">
+                    <div class="YRR1" align="center" style="">  </div>
+                    <div class="YRR2" align="right" style="line-height: 30px; padding-right:10px;"> SKU  </div>
+                    <div class="YRR3" align="center" style="width:100%;">
+                      <select class="" style="width: 100%; font-size: 14px; padding: 5px; margin: 0px 0px 0px 0px" id="" onfocus="this.size=5;" onblur="this.size=1;" onchange="this.size=1; this.blur();">
+                        <option value="CU">Search By Customer Name</option>
+                        <option value="PO">Search By Purchase Order Number</option>
+                        <option value="SO">Search By Sale Order Number</option>
+                        <option value="BR">Search By Brand</option>
+                        <option value="SKU">Search By SKU</option>
+                        <option value="QT">Search By QTY</option>
+                        <option value="CS">Search By Can Size</option>
+                        <option value="DV">Search By Delivery Date</option>
+                      </select>
+                    </div>
+                    <div class="YRR4" style="">  </div>
+                </div>
+                <div class="XRR40" style="position: absolute; width:100%; height:100%;">
+                  <div class="" style="width:50%;"></div>
+                  <div class="" align="center" style="width:50%;">
+                      <button class="btn" style="width: 60%; background-color: grey; color: white;" id="">login</button>
+                  </div>
+                </div>
+              </div>
+-->
+
+              </div>
+              <div class="card"> </div>
+
+              </div>
+          </div>
+          <div class="footer">
+            <div class="foot-text">
+              <h5>P.V.T. FOODS INDUSTRIES </h5>
+              <h5>123/2 Moo. 14 Narerk Panusnikom Chonburi Thailand 20240</h5>
+              <h5>Contact :: Phone: +66 38 209 335 &nbsp&nbsp&nbsp Fax: +66 38 209 372 &nbsp&nbsp&nbsp E-mail: info@pvtfoods.com</h5>
+            </div>
+          </div>
+      </div>
+
+    <script src='datepicker.js'></script>
+    <script src='constant.js'></script>
+    <script src='js_saleor/saleorder_list.js'></script>
+    <script src='js_saleor/saleorder_listOP.js'></script>
+    <script src='js_saleor/saleorder_form.js'></script>
+    <script src='js_saleor/saleorder_formOP.js'></script>
+
+    <script>
+        var nameuser = sessionStorage.getItem("uname");
+        var jwtkey = sessionStorage.getItem("jwtk");
+
+        if (nameuser != null && jwtkey != null) {
+          $('#Rightbar').html("");
+          $('#Rightbar').html('<li><a class="headbutR">user: ' + nameuser + '</a></li> <li><a class="headbutR btn" onclick="logout()">Log Out</a></li>');
+        }else {
+          $('#Rightbar').html("");
+          $('#Rightbar').html('<li><a class="headbutR" href="/testjs/login.html">Log In</a></li>');
+        }
+
+        function logout(){
+          sessionStorage.clear();
+          window.location.replace("index.html");
+        }
+    </script>
+
+  </body>
+
+</html>

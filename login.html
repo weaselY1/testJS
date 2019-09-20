@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>Order and Supply Database</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js"></script>
+
+    <!--  crypto-js ใช้เข้ารหัส string ด้วย jquery  -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.2/rollups/aes.js"></script>
+
+    <!--  dropdown navbar  -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+    <!-- library Jquery Core ใช้ในการทำงานของ Jquery
+    <script  src="https://code.jquery.com/jquery-3.3.1.js" integrity="sha256-2Kok7MbOyxpgUVvAk/HJ2jigOSYS2auK4Pfzbm7uH60=" crossorigin="anonymous"></script>
+    -->
+
+  </head>
+  <body>
+      <div class="wrapper">
+
+          <div class="header" style="margin: 0px 0px 20px 0px; padding: 0px;">
+
+            <div class="container">
+
+              <nav class="navbar navbar-default" style="margin: 0px; height: 100px; padding: 5px 0px 5px 0px; background-color: white;">
+                <div class="container-fluid">
+                  <!-- Brand and toggle get grouped for better mobile display -->
+                  <div class="navbar-header" style="padding: 0px;">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                      <span class="sr-only">Toggle navigation</span>
+                      <span class="icon-bar"></span>
+                      <span class="icon-bar"></span>
+                      <span class="icon-bar"></span>
+                    </button>
+
+                    <a class="navbar-brand upHomebut" style="margin-left: 0px;" href="/testjs">PVT Food Industries<br><span class="loHomebut">Supply Database</span></a>
+                  </div>
+
+                  <!-- Collect the nav links, forms, and other content for toggling -->
+                  <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+<!--
+                    <ul class="nav navbar-nav" style="margin: 10px 0px 0px 10px;">
+                      <li><a class="headbutL" href="#">Watch Live</a></li>
+                      <li><a class="headbutL" href="#">Statistics</a></li>
+                      <li><a class="headbutL" href="#">Match Handicap</a></li>
+                      <li><a class="headbutL" href="#">Prediction</a></li>
+                    </ul>
+-->
+                    <ul class="nav navbar-nav navbar-right" style="margin: -5px -5px 0px 0px; font-size: 15px; display: inline-block;">
+                      <li><a class="headbutR" href="/testjs/login.html">Log In</a></li>
+                    </ul>
+
+
+                  </div><!-- /.navbar-collapse -->
+                </div><!-- /.container-fluid -->
+              </nav>
+
+              </div>
+
+            </div>
+
+
+
+
+
+          <div class="container content" style="margin-left: auto; margin-right: auto;">
+
+            <div class="main" style="width: auto;">
+
+              <div class="mainmiddle"  id="Main">
+                <div class="row" style="width: 400px; padding: 0px; margin-top: 50px;">
+                  <div class="col-xs-3" align="right"  style="margin-top: 20px; font-size: 16px; line-height: 25px; height: 25px;">  <label id="loginlab"> Username </label>   </div>
+                  <div class="col-xs-6" align="center"  style="margin-top: 20px; font-size: 16px; line-height: 25px; height: 25px;">  <input type="text" style="width: 200px;" id="namefield"/>   </div>
+                  <div class="col-xs-3" align="center"  style="margin-top: 20px; font-size: 16px; line-height: 25px; height: 25px;">     </div>
+
+                  <div class="col-xs-3" align="right"  style="margin-top: 20px; font-size: 16px; line-height: 25px; height: 25px;">  <label id="loginlab"> Password </label>   </div>
+                  <div class="col-xs-6" align="center"  style="margin-top: 20px; font-size: 16px; line-height: 25px; height: 25px;">  <input type="password" style="width: 200px;" id="passfield"/>
+
+                  </div>
+                  <div class="col-xs-3" align="center"  style="margin-top: 20px; font-size: 16px; line-height: 25px; height: 25px;">    </div>
+
+                  <div class="col-xs-3" align="right"  style="margin-top: 20px; font-size: 16px; line-height: 25px; height: 25px;">     </div>
+                  <div class="col-xs-6" align="center"  style="margin-top: 20px; font-size: 16px; line-height: 25px; height: 25px;">  <button class="btn" style="width: 200px; background-color: grey; color: white;" id="clicklog">login</button>   </div>
+                  <div class="col-xs-3" align="center"  style="margin-top: 20px; font-size: 16px; line-height: 25px; height: 25px;">    </div>
+                </div>
+
+              </div>
+
+
+
+            </div>
+
+          </div>
+
+
+
+
+          <div class="footer">
+            <div class="foot-text">
+              <h5>Creator: YIB developer team</h5>
+              <h5>Since: September 2018</h5>
+              <h5>Contact us: yibdeveloper@gmail.com</h5>
+            </div>
+          </div>
+
+      </div>
+
+    <script src='auth.js'></script>
+
+    <script>
+        var nameuser = sessionStorage.getItem("uname");
+        var jwtkey = sessionStorage.getItem("jwtk");
+        if (nameuser != null && jwtkey != null) {
+          window.location.replace("index.html");
+        }
+    </script>
+
+  </body>
+
+
+
+
+
+</html>
